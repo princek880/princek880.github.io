@@ -110,10 +110,10 @@
   /* wide screens: contents become a fixed sidebar on the left */
   @media (min-width: 1080px) {
     body { font-size: 16px; }
-    .wrap { max-width: 1060px; padding: 28px 40px 48px; margin-left: max(200px, calc((100vw - 1060px) / 2)); margin-right: auto; }
+    .wrap { max-width: 1060px; padding: 28px 40px 48px 84px; margin-left: max(200px, calc((100vw - 1060px) / 2)); margin-right: auto; }
     .intro { grid-template-columns: 1fr 300px; gap: 48px; }
     nav.contents {
-      position: fixed; top: 50%; transform: translateY(-50%); left: 28px; width: 150px;
+      position: fixed; top: 50%; transform: translateY(-50%); left: 64px; width: 136px;
       margin: 0; padding: 0; border: 0; background: none;
       -webkit-backdrop-filter: none; backdrop-filter: none;
       display: flex; flex-direction: column; gap: 2px;
@@ -204,10 +204,12 @@
   /* ---------- experience ---------- */
   .exp { display: grid; grid-template-columns: 90px 1fr; gap: 18px; align-items: center; padding: 10px 0; }
   .logo {
+    position: relative; overflow: hidden;
     width: 72px; height: 72px; border-radius: 12px; margin: 0 auto;
     display: flex; align-items: center; justify-content: center;
     font-weight: 700; font-size: 17px; color: #fff; letter-spacing: .5px;
   }
+  .logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 6px; background: #fff; border: 1px solid var(--rule); border-radius: 12px; }
   .exp .when { color: var(--amber); font-size: 14px; }
   .exp strong { color: var(--c, var(--ink)); }
   .papertitle { color: var(--ink); }
@@ -313,8 +315,8 @@
         <canvas id="eventDisplay" aria-hidden="true"></canvas>
         <div class="portrait">
           <div class="mono" aria-hidden="true">PK</div>
-          <!-- Put your photo at public/profile.jpg; the initials show until it exists. -->
-          <img src="public/profile.jpg" alt="Prince Kumar" onerror="this.remove()">
+          <!-- Put your photo at public/profile.jpeg; the initials show until it exists. -->
+          <img src="public/profile.jpeg" alt="Prince Kumar" onerror="this.remove()">
         </div>
       </div>
       <button class="newevent" id="newEvent" type="button">click me for a new collision!</button>
@@ -648,7 +650,7 @@
   <h2 id="experience">Experience 🧑‍🎓</h2>
 
   <div class="exp" style="--c:#4e3629">
-    <div class="logo" style="background:#4e3629">Brown</div>
+    <div class="logo" style="background:#4e3629">Brown<img src="public/logo-brown.png" alt="" onerror="this.remove()"></div>
     <div>
       <strong>Brown University</strong>, Providence, RI<br>
       Ph.D. in Physics <span class="when">· 2026 – present</span><br>
@@ -656,7 +658,7 @@
     </div>
   </div>
   <div class="exp" style="--c:#1d3557">
-    <div class="logo" style="background:#1d3557">LLR</div>
+    <div class="logo" style="background:#1d3557">LLR<img src="public/logo-llr.png" alt="" onerror="this.remove()"></div>
     <div>
       <strong>Laboratoire Leprince-Ringuet, &Eacute;cole Polytechnique</strong>, Palaiseau, France<br>
       RPIT Research Fellow <span class="when">· Jun 2025 – Aug 2025</span><br>
@@ -664,7 +666,7 @@
     </div>
   </div>
   <div class="exp" style="--c:#8a2432">
-    <div class="logo" style="background:#8a2432">IITM</div>
+    <div class="logo" style="background:#8a2432">IITM<img src="public/logo-iitm.png" alt="" onerror="this.remove()"></div>
     <div>
       <strong>Indian Institute of Technology Madras</strong>, Chennai, India<br>
       B.Tech. in Engineering Physics <span class="when">· 2022 – 2026</span><br>

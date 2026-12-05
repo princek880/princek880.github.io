@@ -48,11 +48,11 @@
   .wrap p a:hover, .news a:hover, .linkrow a:hover {
     text-decoration: underline wavy; text-decoration-thickness: 1px; text-underline-offset: 4px;
   }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 40px; }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 28px 20px 40px; }
 
   /* ---------- header ---------- */
   .intro { display: grid; grid-template-columns: 1fr 280px; gap: 28px; align-items: center; }
-  .name { font-family: var(--display); font-size: 48px; font-weight: 800; color: var(--ink); text-align: center; margin: 0 0 18px; letter-spacing: -1.4px; line-height: 1.1; }
+  .name { font-family: var(--display); font-size: 48px; font-weight: 800; color: var(--ink); text-align: center; margin: 28px 0 30px; letter-spacing: -1.4px; line-height: 1.1; }
   .subname { text-align: center; color: var(--teal); font-size: 14.5px; font-weight: 500; margin: 0 0 18px; }
   .wave { display: inline-block; transform-origin: 70% 75%; cursor: default; }
   .wave:hover { animation: wave 1s ease; }
@@ -90,37 +90,42 @@
     border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule);
     text-align: left; font-size: 14px;
   }
-  nav.contents b { color: var(--ink); font-weight: 700; margin-right: 8px; }
-  nav.contents a { margin: 0 8px; position: relative; }
-  nav.contents a::before {
-    content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent); margin-right: 6px; vertical-align: 1px; opacity: .85;
+  nav.contents b {
+    color: #7a8089; font-weight: 700; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase;
+    margin-right: 10px;
   }
+  nav.contents a {
+    margin: 0 8px; position: relative;
+    color: #4b5159; font-weight: 500; letter-spacing: .01em;
+    transition: color .15s ease;
+  }
+  nav.contents a:hover { color: var(--ink); text-decoration: none; }
   nav.contents a::after {
-    content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1.5px;
-    background: currentColor; transform: scaleX(0); transition: transform .2s ease;
+    content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px;
+    background: var(--ink); transform: scaleX(0); transition: transform .2s ease;
   }
-  nav.contents a.current { color: var(--ink); }
-  nav.contents a::after { background: var(--accent); }
+  nav.contents a.current { color: var(--ink); font-weight: 650; }
   nav.contents a.current::after { transform: scaleX(1); }
 
   /* wide screens: contents become a fixed sidebar on the left */
   @media (min-width: 1080px) {
-    .wrap { max-width: 1080px; padding-left: 220px; }
+    body { font-size: 16px; }
+    .wrap { max-width: 1060px; padding: 28px 40px 48px; margin-left: max(200px, calc((100vw - 1060px) / 2)); margin-right: auto; }
+    .intro { grid-template-columns: 1fr 300px; gap: 48px; }
     nav.contents {
-      position: fixed; top: 44px; left: max(20px, calc(50% - 540px + 24px)); width: 150px;
+      position: fixed; top: 50%; transform: translateY(-50%); left: 28px; width: 150px;
       margin: 0; padding: 0; border: 0; background: none;
       -webkit-backdrop-filter: none; backdrop-filter: none;
       display: flex; flex-direction: column; gap: 2px;
     }
-    nav.contents b { margin: 0 0 8px; font-size: 13px; }
+    nav.contents b { margin: 0 0 12px 14px; }
     nav.contents a {
-      margin: 0; padding: 4px 0 4px 12px;
-      border-left: 2px solid var(--rule);
+      margin: 0; padding: 5px 0 5px 14px; font-size: 14px;
+      border-left: 2px solid #e3e5e8;
       transition: color .15s ease, border-color .2s ease;
     }
     nav.contents a::after { display: none; }
-    nav.contents a.current { border-left-color: var(--accent); }
+    nav.contents a.current { border-left-color: var(--ink); }
     .wrap h2, .wrap .paper { scroll-margin-top: 20px; }
   }
 
@@ -298,7 +303,7 @@
       </p>
       <p class="linkrow">
         <a href="mailto:kumar.prince@cern.ch">Email</a><span class="sep">/</span>
-        <a href="PrinceK_PhD_CV.pdf">CV</a><span class="sep">/</span>
+        <a href="public/PrinceK_PhD_CV.pdf">CV</a><span class="sep">/</span>
         <a href="https://github.com/princek880">GitHub</a><span class="sep">/</span>
         <a href="https://www.linkedin.com/in/prince-kumar880/">LinkedIn</a>
       </p>
@@ -308,8 +313,8 @@
         <canvas id="eventDisplay" aria-hidden="true"></canvas>
         <div class="portrait">
           <div class="mono" aria-hidden="true">PK</div>
-          <!-- Put your photo at images/profile.jpg; the initials show until it exists. -->
-          <img src="images/profile.jpg" alt="Prince Kumar" onerror="this.remove()">
+          <!-- Put your photo at public/profile.jpg; the initials show until it exists. -->
+          <img src="public/profile.jpg" alt="Prince Kumar" onerror="this.remove()">
         </div>
       </div>
       <button class="newevent" id="newEvent" type="button">click me for a new collision!</button>
@@ -318,27 +323,34 @@
 
   <nav class="contents">
     <b>Contents</b>
-    <a href="#summary" style="--accent: var(--teal)">Summary</a>
-    <a href="#news" style="--accent: var(--amber)">News</a>
-    <a href="#talks" style="--accent: var(--plum)">Talks</a>
-    <a href="#research" style="--accent: var(--blue)">Research</a>
-    <a href="#experience" style="--accent: var(--rose)">Experience</a>
-    <a href="#activities" style="--accent: var(--green)">Activities</a>
+    <a href="#summary">Summary</a>
+    <a href="#news">News</a>
+    <a href="#talks">Talks</a>
+    <a href="#research">Research</a>
+    <a href="#experience">Experience</a>
+    <a href="#activities">Activities</a>
   </nav>
 
   <!-- ============ SUMMARY ============ -->
   <h2 id="summary">Research Summary 🧭</h2>
   <p>
-    I'm a physicist who builds machine-learning models for physical systems. In collider physics, I
-    design <strong>geometric deep learning</strong> models that read detector data as graphs. One example is
-    <a href="#fusionnet">FusionNet</a>, which identifies tracks from b-hadron decays inside jets and was released
-    by CMS. At Brown I'm working on <strong>generative models for simulation</strong>: in
-    <a href="#mango">MANGO</a> we use normalizing flows on GPUs to make Monte Carlo event generation faster.
+    My research lies at the intersection of machine learning and experimental high-energy physics.
+    I am interested in how the structure of collider data can guide the design of learning algorithms,
+    and in using those algorithms to make reconstruction and simulation faster and more precise.
   </p>
   <p>
-    I care about evaluating models carefully, with ablations, seed-variance checks and attention to label noise.
-    I also like knowing the full chain behind the data, from <a href="#speed">Geant4 detector simulation</a> and
-    flight firmware to <a href="#atlas">FPGA readout</a>.
+    One focus of my work is <strong>geometric deep learning for event reconstruction</strong>. By representing
+    jets as graphs of charged-particle tracks, I developed <a href="#fusionnet">FusionNet</a>, a graph neural
+    network that identifies the decay products of b hadrons within b jets. It was released by the CMS
+    Collaboration as CMS-DP-2025/035, and I have since <a href="#epshep">extended it to heavy-ion collisions</a>.
+    At Brown, I work on <strong>generative models for simulation</strong>: <a href="#mango">MANGO</a> uses
+    GPU-optimized normalizing flows to accelerate Monte Carlo event generation.
+  </p>
+  <p>
+    Across these projects, I place weight on rigorous evaluation through controlled ablations, seed-variance
+    studies and careful treatment of label noise. My earlier work across the experimental chain, from
+    <a href="#speed">Geant4 detector simulation and calibration</a> to <a href="#atlas">FPGA readout firmware</a>,
+    shapes how I think about the data these models learn from.
   </p>
 
   <!-- ============ NEWS ============ -->
@@ -506,12 +518,12 @@
         </svg>
       </div>
       <div>
-        <a href="EP22B045_BTP_Thesis.pdf"><span class="papertitle">Particle-detector payload for the IITMSAT satellite</span></a>
+        <a href="public/EP22B045_BTP_Thesis.pdf"><span class="papertitle">Particle-detector payload for the IITMSAT satellite</span></a>
         <div class="authors"><strong>Prince Kumar</strong>; advisor: Prof. David Koilpillai</div>
         <div class="meta"><span class="tag t-teal">B.Tech. thesis</span> Space Lab, IIT Madras, Aug 2025 – Jun 2026</div>
         <p class="desc">Monte Carlo, calibration and flight-firmware work for a three-layer scintillator detector bound for low Earth orbit.</p>
         <div class="plinks">
-          <a href="EP22B045_BTP_Thesis.pdf">Thesis</a>
+          <a href="public/EP22B045_BTP_Thesis.pdf">Thesis</a>
           <a href="#" data-abs="abs-speed" aria-expanded="false">Details<span class="chev" aria-hidden="true">▾</span></a>
         </div>
         <div class="abstract" id="abs-speed"><div><div class="box">

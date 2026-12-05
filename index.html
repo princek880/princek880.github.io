@@ -11,7 +11,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:ital,wght@0,400..700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Figtree:ital,wght@0,400..700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
 <style>
   :root {
     --link: #1772d0;
@@ -52,7 +52,22 @@
 
   /* ---------- header ---------- */
   .intro { display: grid; grid-template-columns: 1fr 280px; gap: 28px; align-items: center; }
-  .name { font-family: var(--display); font-size: 48px; font-weight: 800; color: var(--ink); text-align: center; margin: 28px 0 30px; letter-spacing: -1.4px; line-height: 1.1; }
+  .name { font-family: var(--display); font-size: 48px; font-weight: 800; color: var(--ink); text-align: center; margin: 28px 0 8px; letter-spacing: -1.4px; line-height: 1.1; }
+  .name-alt {
+    display: flex; align-items: baseline; justify-content: center; flex-wrap: wrap; gap: 4px 12px;
+    margin: 0 0 28px; color: var(--muted); font-size: 15px;
+  }
+  .name-alt .hi { font-family: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif; font-size: 22px; color: var(--ink); }
+  .name-alt .ipa { font-family: 'Figtree', 'Segoe UI', 'Arial Unicode MS', sans-serif; letter-spacing: .02em; }
+  .say {
+    background: none; border: 1px solid #d9dde3; border-radius: 999px; cursor: pointer;
+    width: 28px; height: 28px; padding: 0; align-self: center;
+    display: inline-flex; align-items: center; justify-content: center; color: var(--muted);
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .say:hover { color: var(--link); border-color: var(--link); }
+  .say.speaking { color: var(--amber); border-color: var(--amber); }
+  .say svg { width: 15px; height: 15px; }
   .subname { text-align: center; color: var(--teal); font-size: 14.5px; font-weight: 500; margin: 0 0 18px; }
   .wave { display: inline-block; transform-origin: 70% 75%; cursor: default; }
   .wave:hover { animation: wave 1s ease; }
@@ -290,6 +305,13 @@
   <div class="intro" id="about">
     <div>
       <h1 class="name">Prince Kumar</h1>
+      <p class="name-alt">
+        <span class="hi" lang="hi">प्रिंस कुमार</span>
+        <span class="ipa" title="Pronounced like &quot;prince koo-maar&quot;">/prɪns kuːmaːr/</span>
+        <button class="say" id="sayName" type="button" aria-label="Hear how to pronounce Prince Kumar" title="Hear it" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        </button>
+      </p>
       <p>
         Hi there! <span class="wave" aria-hidden="true">👋</span> I'm a first-year Ph.D. student in Physics at
         <a href="https://www.brown.edu/">Brown University</a>, where I work with
@@ -790,6 +812,26 @@
   })();
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // pronounce the name (only shown when the browser can speak)
+  (function () {
+    var btn = document.getElementById('sayName');
+    if (!('speechSynthesis' in window) || !btn) return;
+    btn.hidden = false;
+    btn.addEventListener('click', function () {
+      // spelled "Koo-maar" so the voice uses the long "oo" and "aa" sounds
+      var voices = speechSynthesis.getVoices();
+      var v = voices.find(function (x) { return /en-IN/i.test(x.lang); }) ||
+              voices.find(function (x) { return /^en/i.test(x.lang); });
+      var u = new SpeechSynthesisUtterance('Prince Koo-maar');
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-IN'; }
+      u.rate = 0.9;
+      u.onstart = function () { btn.classList.add('speaking'); };
+      u.onend = u.onerror = function () { btn.classList.remove('speaking'); };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(u);
+    });
+  })();
 
   // replay a thumbnail's animation on hover, keyboard focus or tap
   document.querySelectorAll('.paper').forEach(function (p) {
